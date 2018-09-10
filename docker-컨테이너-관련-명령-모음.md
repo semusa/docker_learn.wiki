@@ -61,3 +61,26 @@ docker 에서 컨테이너를 관리 하기 위해
 
 
 출처: http://tax1.tistory.com/category/Dev [세무사 서찬영 세무회계 사무소]
+
+
+
+
+모든 컨테이너 삭제하기
+
+`docker stop $(docker ps -a -q)`
+
+`docker rm $(docker ps -a -q)`
+
+
+
+모든 이미지 삭제하기
+
+`docker rmi $(docker images -q)`
+
+
+
+Exit 상태의 모든 컨테이너 삭제하기
+
+`docker rm $(docker ps --filter 'status=exited' -a -q)`
+
+출처 : http://behonestar.tistory.com/85
